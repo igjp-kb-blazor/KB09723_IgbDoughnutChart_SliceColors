@@ -1,0 +1,35 @@
+<IgbDoughnutChart Name="chart"
+                  @ref="this.chart"
+                  Width="400px"
+                  Height="400px">
+    <IgbRingSeries DataSource="this.CompanyMarketShares"
+                   ValueMemberPath="Value"
+                   LabelMemberPath="Summary"
+                   LegendLabelMemberPath="Category"
+                   Outlines="white"
+                   Name="series"
+                   @ref="this.series"
+                   Brushes="red blue yellow green purple">
+    </IgbRingSeries>
+</IgbDoughnutChart>
+
+@code {
+    private IgbDoughnutChart? chart;
+    private IgbRingSeries? series;
+
+    public List<CompanyMarketSharesItem> CompanyMarketShares { get; } =
+    [
+        new() { Value = 30, Category = "Google", Summary = "Google 30%" },
+        new() { Value = 25, Category = "Apple", Summary = "Apple 25%" },
+        new() { Value = 20, Category = "Microsoft", Summary = "Microsoft 20%" },
+        new() { Value = 15, Category = "Samsung", Summary = "Samsung 15%" },
+        new() { Value = 10, Category = "Other", Summary = "Other 10%" },
+    ];
+
+    public class CompanyMarketSharesItem
+    {
+        public double Value { get; set; }
+        public string? Category { get; set; }
+        public string? Summary { get; set; }
+    }
+}
